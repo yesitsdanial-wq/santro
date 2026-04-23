@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geelong Premium Network</title>
+
+<style>
+body {
+  font-family: -apple-system, Arial;
+  background: url('https://images.unsplash.com/photo-1514395462725-fb4566210144?q=80&w=1400') no-repeat center center fixed;
+  background-size: cover;
+  padding: 10px;
+  color: #fff;
+  max-width: 430px;
+  margin: auto;
+  position: relative;
+}
+
+/* DARK OVERLAY */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 6, 23, 0.75);
+  z-index: -1;
+}
+
+/* ===== SPLASH ===== */
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 9999;
+  flex-direction: column;
+}
+
+.splash-text {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.splash-sub {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #facc15;
+}
+
+.fade-out {
+  animation: fadeOut 0.5s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ===== UI ===== */
+h2 {
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 6px 0;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  padding: 12px;
+  margin: 5px 3px;
+  font-size: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-weight: bold;
+}
+
+.glow {
+  background: #facc15 !important;
+  color: #000 !important;
+  box-shadow: 0 0 10px #facc15;
+}
+
+.section { margin-top: 10px; }
+
+h3 {
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.row button { flex: 1; }
+
+.twoCol {
+  display: flex;
+  gap: 8px;
+}
+
+.twoCol input { flex: 1; }
+
+.priceBox {
+  display:flex;
+  align-items:center;
+  background:#fff;
+  border-radius:10px;
+  padding:0 10px;
+}
+
+.priceBox span {
+  color:#000;
+  font-weight:bold;
+}
+
+.priceBox input {
+  border:none;
+  outline:none;
+  padding:12px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-text">
+    😊🚖<br><br>
+    Smile You are at<br>
+    Geelong Premium Dispatch Network System
+  </div>
+  <div class="splash-sub">
+    Powered by - Danial Hassan
+  </div>
+</div>
+
+<h2>
+  😊🚖<br>
+  GEELONG PREMIUM NETWORK
+</h2>
+
+<div class="twoCol">
+  <input id="name" placeholder="Passenger Name">
+  <input id="phone" type="tel" inputmode="numeric" placeholder="Phone Number">
+</div>
+
+<div class="twoCol">
+  <input id="pickup" placeholder="Pickup Location">
+  <input id="drop" placeholder="Drop Location">
+</div>
+
+<input id="passengers" type="tel" inputmode="numeric" placeholder="Passengers">
+
+<div class="section">
+<h3>Pickup Time</h3>
+<div class="row">
+  <button id="quickBtn" onclick="setTime('Quick')">Quick</button>
+  <button id="readyBtn" onclick="setTime('Ready Now')">Ready Now</button>
+  <button id="laterBtn" onclick="setTime('Later')">Later</button>
+</div>
+<input id="manualTime" placeholder="Enter time">
+<div id="timeSelected">Selected: None</div>
+</div>
+
+<div class="section">
+<h3>Vehicle</h3>
+<div class="row">
+  <button id="sedanBtn" onclick="setVehicle('Sedan')">Sedan</button>
+  <button id="suvBtn" onclick="setVehicle('SUV')">SUV</button>
+  <button id="luxBtn" onclick="setVehicle('Luxury')">Luxury</button>
+  <button id="maxiBtn" onclick="setVehicle('MAXI')">MAXI</button>
+</div>
+<div id="vehicleSelected">Selected: None</div>
+</div>
+
+<div class="section">
+<h3>Payment</h3>
+<div class="row">
+  <button id="cabBtn" onclick="togglePayment('Cabcharge')">Cabcharge</button>
+  <button id="cardBtn" onclick="togglePayment('Debit/Credit')">Debit/Credit</button>
+  <button id="mptpBtn" onclick="togglePayment('MPTP')">MPTP</button>
+  <button id="cashBtn" onclick="togglePayment('Cash')">Cash</button>
+</div>
+<div id="paymentSelected">Selected: None</div>
+</div>
+
+<div class="section">
+<h3>Price</h3>
+<div class="row">
+  <button id="meterBtn" onclick="setPriceType('Meter Fare')">Meter Fare</button>
+  <button id="setBtn" onclick="setPriceType('Set Price')">Set Price</button>
+</div>
+
+<div class="priceBox">
+  <span>$</span>
+  <input id="price" type="tel" inputmode="numeric" placeholder="Enter amount">
+</div>
+
+<div id="priceSelected">Selected: None</div>
+</div>
+
+<div class="section">
+<button style="width:100%; background:#10b981;" onclick="dispatch()">🚖 DISPATCH</button>
+
+<div style="display:flex; gap:8px;">
+  <button style="flex:1;" onclick="sendConfirmation()">📩 Send Confirmation</button>
+  <button style="flex:1;" onclick="loadLastJob()">Last Job</button>
+</div>
+</div>
+
+<script>
+
+// SPLASH TIMER
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("splash").classList.add("fade-out");
+  }, 5000);
+});
+
+let jobCount = localStorage.getItem("jobCount");
+jobCount = jobCount ? parseInt(jobCount) : 1000;
+
+let selectedVehicle="None";
+let selectedTime="None";
+let paymentArray=[];
+let priceType="None";
+
+function titleCase(str){
+  return str.toLowerCase().split(' ').filter(w=>w)
+  .map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+}
+
+function setTime(t){
+  selectedTime=t;
+  ["quickBtn","readyBtn","laterBtn"].forEach(id=>{
+    document.getElementById(id).classList.remove("glow");
+  });
+  if(t==="Quick") quickBtn.classList.add("glow");
+  if(t==="Ready Now") readyBtn.classList.add("glow");
+  if(t==="Later") laterBtn.classList.add("glow");
+  timeSelected.innerText="Selected: "+t;
+}
+
+function setVehicle(v){
+  selectedVehicle=v;
+  ["sedanBtn","suvBtn","luxBtn","maxiBtn"].forEach(id=>{
+    document.getElementById(id).classList.remove("glow");
+  });
+  if(v==="Sedan") sedanBtn.classList.add("glow");
+  if(v==="SUV") suvBtn.classList.add("glow");
+  if(v==="Luxury") luxBtn.classList.add("glow");
+  if(v==="MAXI") maxiBtn.classList.add("glow");
+  vehicleSelected.innerText="Selected: "+v;
+}
+
+function togglePayment(p){
+  let map={"Cabcharge":"cabBtn","Debit/Credit":"cardBtn","MPTP":"mptpBtn","Cash":"cashBtn"};
+  let btn=document.getElementById(map[p]);
+  if(paymentArray.includes(p)){
+    paymentArray=paymentArray.filter(x=>x!==p);
+    btn.classList.remove("glow");
+  } else {
+    if(paymentArray.length<2){
+      paymentArray.push(p);
+      btn.classList.add("glow");
+    } else alert("Max 2 payments");
+  }
+  paymentSelected.innerText=paymentArray.join(", ")||"None";
+}
+
+function setPriceType(p){
+  priceType=p;
+  meterBtn.classList.remove("glow");
+  setBtn.classList.remove("glow");
+  if(p==="Meter Fare") meterBtn.classList.add("glow");
+  if(p==="Set Price") setBtn.classList.add("glow");
+  priceSelected.innerText="Selected: "+p;
+}
+
+function dispatch(){
+  let name=titleCase(nameInput.value);
+  let phone=phoneInput.value;
+  let pickup=titleCase(pickupInput.value);
+  let drop=titleCase(dropInput.value);
+  let passengers=passengersInput.value;
+  let manualTime=document.getElementById("manualTime").value;
+  let price=document.getElementById("price").value;
+
+  let pickupTime = selectedTime==="Later" ? manualTime : selectedTime;
+
+  let message=`🚖 TAXI DISPATCH
+🆔 JOB-${jobCount}
+⏰ ${new Date().toLocaleString()}
+🪧 Pickup Time - ${pickupTime}
+
+👤 ${name}
+📞 ${phone}
+
+🚗 ${selectedVehicle}
+💳 ${paymentArray.join(", ")}
+💲 ${priceType} ${price ? "$"+price : ""}
+👥 ${passengers}
+
+📍 Pickup: ${pickup}
+📍 Drop: ${drop}`;
+
+  navigator.clipboard.writeText(message);
+
+  localStorage.setItem("lastJob", JSON.stringify({
+    name, phone, pickup, drop, passengers,
+    vehicle:selectedVehicle, payment:paymentArray,
+    time:selectedTime, manualTime, priceType, price
+  }));
+
+  jobCount++;
+  localStorage.setItem("jobCount", jobCount);
+
+  alert("Copied ✔");
+
+  window.open("https://chat.whatsapp.com/Fiu6m7Uvlcz0TN49jkV30D?mode=gi_t","_blank");
+}
+
+function sendConfirmation(){
+  let name=titleCase(document.getElementById("name").value);
+  let phone=document.getElementById("phone").value.replace(/\s+/g,'');
+  let pickup=titleCase(document.getElementById("pickup").value);
+  let drop=titleCase(document.getElementById("drop").value);
+
+  let msg=`Hi ${name},
+
+Your Taxi booking is Confirmed.
+
+Pick up Location - ${pickup}
+Drop Off Location - ${drop}
+
+Driver will contact you Shortly.
+
+Contact Us
+📞 0450 678 194
+🌏 www.book13geelongcabs.com.au`;
+
+  window.location.href="sms:"+phone+"&body="+encodeURIComponent(msg);
+}
+
+function loadLastJob(){
+  let j=JSON.parse(localStorage.getItem("lastJob"));
+  if(!j) return alert("No last job");
+
+  name.value=j.name||"";
+  phone.value=j.phone||"";
+  pickup.value=j.pickup||"";
+  drop.value=j.drop||"";
+  passengers.value=j.passengers||"";
+  manualTime.value=j.manualTime||"";
+  price.value=j.price||"";
+
+  setVehicle(j.vehicle||"None");
+  setTime(j.time||"None");
+  setPriceType(j.priceType||"None");
+
+  paymentArray=j.payment||[];
+
+  ["cabBtn","cardBtn","mptpBtn","cashBtn"].forEach(id=>{
+    document.getElementById(id).classList.remove("glow");
+  });
+
+  paymentArray.forEach(p=>{
+    if(p==="Cabcharge") cabBtn.classList.add("glow");
+    if(p==="Debit/Credit") cardBtn.classList.add("glow");
+    if(p==="MPTP") mptpBtn.classList.add("glow");
+    if(p==="Cash") cashBtn.classList.add("glow");
+  });
+
+  paymentSelected.innerText=paymentArray.join(", ")||"None";
+}
+</script>
+
+</body>
+</html>
